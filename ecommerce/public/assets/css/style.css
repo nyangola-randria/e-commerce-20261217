@@ -1,9 +1,228 @@
+/* ===== Variables : palette du template ===== */
+:root {
+  --fond: #F5EFE6;
+  --texte: #1F1B16;
+  --accent: #B4472B;
+  --olive: #4F5B3A;
+  --texte-2: #4A433A;
+  --discret: #6B6358;
+  --titre: 'Fraunces', Georgia, serif;
+}
 
-:root { --fond: #F5EFE6;   --texte: #1F1B16;   --accent: #B4472B; --olive: #4F5B3A;  --texte-2: #4A433A; --discret: #6B6358; --titre: 'Fraunces', Georgia, serif; 
-} 
-body { margin: 0; background: var(--fond); color: var(--texte); 
-font-family: 'DM Sans', system-ui, sans-serif; line-height: 1.5; } 
-a { color: inherit; text-decoration: none; } 
-a:hover { color: var(--accent); } 
-.bouton { display: inline-block; border-radius: 999px; padding: 16px 32px; 
-font-weight: 700; background: var(--accent); color: #fff; } 
+/* ===== Règles de base (bloc <style> + wrapper du template) ===== */
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  line-height: 1.5;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+
+/* ===== Utilitaires ===== */
+.accent { color: var(--accent); font-weight: 400; }
+.sr-only { position: absolute; left: -9999px; }
+.section { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+.surtitre {
+  font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700;
+}
+.surtitre-clair { color: #E9C9A8; }
+
+/* ===== Boutons ===== */
+.bouton {
+  display: inline-block; border-radius: 999px; padding: 16px 32px;
+  font-weight: 700; font-size: 16px; background: var(--accent); color: #fff;
+}
+/* CORRIGÉ : rien ne change au survol, comme l'original */
+.bouton:hover { color: #fff; }
+
+.bouton-clair {
+  align-self: flex-start; background: var(--fond); color: var(--texte);
+  border-radius: 999px; padding: 15px 30px; font-weight: 700;
+}
+/* CORRIGÉ : le texte reste sombre au survol, comme l'original */
+.bouton-clair:hover { color: var(--texte); }
+
+.lien-souligne {
+  display: inline-block; font-weight: 700;
+  border-bottom: 2px solid var(--texte); padding: 6px 0;
+}
+.lien-petit { align-self: flex-start; font-size: 14px; }
+
+.titre-section {
+  margin: 0; font-family: var(--titre); font-weight: 400;
+  font-size: 52px; letter-spacing: -.02em; line-height: 1.08;
+}
+
+/* ===== Bandeau d'annonce ===== */
+.bandeau-annonce {
+  background: var(--texte); color: var(--fond); text-align: center;
+  font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 12px 24px;
+}
+
+/* ===== Header ===== */
+.site-header {
+  max-width: 1280px; margin: 0 auto; padding: 22px 40px;
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 16px 32px;
+}
+.logo {
+  font-family: var(--titre); font-style: italic; font-weight: 600;
+  font-size: 30px; letter-spacing: -.01em;
+}
+.menu { display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 15px; font-weight: 500; }
+.menu a { padding: 10px 0; }
+.menu a.actif { color: var(--accent); border-bottom: 2px solid var(--accent); }
+.bouton-panier {
+  border: 1.5px solid var(--texte); border-radius: 999px;
+  padding: 11px 22px; font-size: 14px; font-weight: 700;
+}
+
+/* ===== Bannière ===== */
+.hero {
+  max-width: 1280px; margin: 0 auto; padding: 48px 40px 96px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+  gap: 48px; align-items: center;
+}
+.hero-texte { display: flex; flex-direction: column; gap: 28px; }
+.hero-titre {
+  margin: 0; font-family: var(--titre); font-weight: 400;
+  font-size: 76px; line-height: 1.02; letter-spacing: -.025em;
+}
+.hero-intro { margin: 0; font-size: 19px; max-width: 460px; color: var(--texte-2); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+.hero-visuel { position: relative; height: 640px; }
+.hero-img-principale {
+  position: absolute; right: 0; top: 0; width: 68%; height: 600px;
+  object-fit: cover; border-radius: 999px 999px 0 0;
+}
+.hero-img-ronde {
+  position: absolute; left: 0; bottom: 0; width: 230px; height: 230px;
+  object-fit: cover; border-radius: 50%; border: 8px solid var(--fond);
+}
+.hero-img-petite {
+  position: absolute; left: 6%; top: 40px; width: 150px; height: 190px;
+  object-fit: cover; border-radius: 16px;
+}
+.hero-pastille {
+  position: absolute; right: -4px; bottom: 34px; width: 128px; height: 128px;
+  border-radius: 50%; background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--titre); font-style: italic; font-size: 19px; line-height: 1.15;
+  padding: 12px; box-sizing: border-box; transform: rotate(-10deg);
+}
+
+/* ===== Bande verte ===== */
+.bande-olive { background: var(--olive); color: var(--fond); overflow: hidden; }
+.bande-olive-contenu {
+  max-width: 1280px; margin: 0 auto; padding: 34px 40px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px;
+  font-family: var(--titre); font-style: italic; font-size: 40px;
+}
+
+/* ===== Quatre façons de s'habiller ===== */
+.section-categories { padding-top: 112px; padding-bottom: 40px; }
+.section-entete {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end;
+  gap: 16px 40px; margin-bottom: 56px;
+}
+.intro { margin: 0; max-width: 380px; color: var(--texte-2); }
+
+.grille-categories {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 28px; align-items: start;
+}
+.vignette-categorie { display: flex; flex-direction: column; gap: 14px; }
+.vignette-categorie:nth-child(even) { margin-top: 56px; }
+.vignette-categorie img {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 999px 999px 0 0;
+}
+.vignette-legende { display: flex; justify-content: space-between; align-items: baseline; }
+.vignette-nom { font-family: var(--titre); font-size: 28px; }
+.vignette-num { font-size: 13px; color: var(--discret); }
+
+/* ===== Les nouveautés ===== */
+.section-nouveautes { padding-top: 96px; padding-bottom: 40px; }
+/* CORRIGÉ : interligne 1.5 comme l'original (pas 1.08) */
+.titre-nouveautes { margin-bottom: 56px; line-height: 1.5; }
+.bloc-nouveautes {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 24px; padding: 40px 0; border-top: 1.5px solid var(--texte);
+}
+.bloc-nouveautes.dernier { border-bottom: 1.5px solid var(--texte); }
+.bloc-intro { display: flex; flex-direction: column; gap: 14px; }
+.bloc-intro h3 {
+  margin: 0; font-family: var(--titre); font-style: italic; font-weight: 400; font-size: 40px;
+}
+.bloc-intro p { margin: 0; color: var(--texte-2); font-size: 15px; }
+
+.carte-produit { display: flex; flex-direction: column; gap: 10px; }
+.carte-produit img {
+  width: 100%; aspect-ratio: 370/390; object-fit: cover; border-radius: 6px;
+}
+.carte-info { display: flex; justify-content: space-between; gap: 12px; }
+.carte-nom { font-family: var(--titre); font-size: 20px; }
+.carte-prix { font-weight: 700; }
+
+/* ===== Maroquinerie ===== */
+.section-maro { padding-top: 72px; padding-bottom: 72px; }
+.maro {
+  background: var(--olive); color: var(--fond); border-radius: 28px; padding: 56px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: 48px; align-items: center;
+}
+.maro-texte { display: flex; flex-direction: column; gap: 22px; }
+.maro-texte p { margin: 0; max-width: 420px; font-size: 17px; }
+.maro-images { display: flex; gap: 20px; }
+.maro-images img {
+  flex: 1; min-width: 0; aspect-ratio: 3/4; object-fit: cover; border-radius: 999px 999px 0 0;
+}
+.maro-images img:nth-child(2) { margin-top: 48px; }
+
+/* ===== Lettre d'information ===== */
+.newsletter {
+  max-width: 1280px; margin: 0 auto; padding: 40px 40px 112px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
+}
+.newsletter h2 {
+  margin: 0; font-family: var(--titre); font-weight: 400; font-size: 60px;
+  line-height: 1.05; letter-spacing: -.025em; max-width: 760px;
+}
+.newsletter p { margin: 0; color: var(--texte-2); max-width: 460px; }
+.newsletter-form {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+  width: 100%; max-width: 560px;
+}
+.newsletter-form input {
+  flex: 1 1 280px; min-width: 0; height: 56px; box-sizing: border-box;
+  border: 1.5px solid var(--texte); border-radius: 999px; background: transparent;
+  padding: 0 24px; font: inherit; font-size: 16px; color: var(--texte);
+}
+.newsletter-form button {
+  height: 56px; background: var(--texte); color: var(--fond); border: 0;
+  border-radius: 999px; padding: 0 32px; font: inherit; font-weight: 700;
+  font-size: 16px; cursor: pointer;
+}
+
+/* ===== Footer ===== */
+.site-footer { background: var(--texte); color: #E8E0D2; }
+.footer-grille {
+  max-width: 1280px; margin: 0 auto; padding: 80px 40px 40px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 40px;
+}
+.footer-col { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+/* CORRIGÉ : la 1re colonne (logo + adresse) a un espace de 14px */
+.footer-col:first-child { gap: 14px; }
+.footer-col b { color: var(--fond); font-size: 15px; }
+.footer-col a { padding: 4px 0; }
+.footer-col p { margin: 0; max-width: 260px; }
+.footer-logo {
+  font-family: var(--titre); font-style: italic; font-weight: 600;
+  font-size: 32px; color: var(--fond);
+}
+.footer-copyright {
+  max-width: 1280px; margin: 0 auto; padding: 0 40px 40px;
+  font-size: 13px; color: #B9B0A0;
+}
