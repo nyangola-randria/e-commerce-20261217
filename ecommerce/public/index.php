@@ -16,4 +16,13 @@ Flight::route('/', function () {
     page('home', ['titre' => 'Accueil']);
 });
 
+Flight::render('partials/header', ['categories' => $cats], 'header');
+Flight::render('partials/footer', [], 'footer');
+Flight::render('home', [], 'contenu');
+Flight::render('layout', ['titre' => 'Accueil']);
+
+// mode debug pour voir erreurs
+Flight::set('flight.debug',true);
+Flight::set('flight.log_errors',true);
+
 Flight::start();
