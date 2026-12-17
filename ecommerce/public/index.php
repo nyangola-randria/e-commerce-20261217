@@ -1,4 +1,4 @@
-2.2 Premier point d'entrée
+
 <?php
 // public/index.php
 require __DIR__ . '/../vendor/autoload.php';
